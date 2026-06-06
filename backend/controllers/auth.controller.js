@@ -22,15 +22,18 @@ export async function signup(req, res) {
 
     // https://avatar-placeholder.iran.liara.run/
 
-    const boyProfilePic = `https://avatar.iran.liara.run/public/boy?username=${username}`;
-    const girlProfilePic = `https://avatar.iran.liara.run/public/girl?username=${username}`;
+    // const boyProfilePic = `https://avatar.iran.liara.run/public/boy?username=${username}`;
+    // const girlProfilePic = `https://avatar.iran.liara.run/public/girl?username=${username}`;
+
+    const pic = `https://ui-avatars.com/api/?name=${fullName.replace(" ", "+")}&rounded=true`;
     
     const newUser = new User({
       fullName,
       username,
       password: hashedPassword,
       gender,
-      profilePic: gender === "male" ? boyProfilePic : girlProfilePic
+      // profilePic: gender === "male" ? boyProfilePic : girlProfilePic
+      profilePic: pic
     });
 
     if (newUser) {
